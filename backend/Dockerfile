@@ -3,7 +3,7 @@
 # Stage 1: Build
 FROM maven:3.9-eclipse-temurin-21-alpine AS builder
 
-WORKDIR /build
+WORKDIR /build/backend
 
 # Copy proto files first (for protobuf generation)
 COPY proto /build/proto
@@ -31,7 +31,7 @@ RUN addgroup -g 1000 gatherbuy && \
     adduser -D -u 1000 -G gatherbuy gatherbuy
 
 # Copy JAR from builder stage
-COPY --from=builder /build/target/*.jar app.jar
+COPY --from=builder /build/backend/target/*.jar app.jar
 
 # Change ownership
 RUN chown -R gatherbuy:gatherbuy /app
@@ -43,10 +43,10 @@ EXPOSE 9090
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-  CMD curl -f http://localhost:8080/actuator/health || exit 1
+  CMD curl -f http://localhost:8080/actuator/health/readiness || exit 1
 
 # JVM options for container environment
 ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/app/logs"
 
 # Run the application
-ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]

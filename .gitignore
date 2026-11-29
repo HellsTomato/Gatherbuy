@@ -11,3 +11,7 @@ backend/target/
 *.o
 *.test
 *.out
+
+# Database backups can contain private application data.
+backups/
+*.dump
