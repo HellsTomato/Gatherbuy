@@ -1,8 +1,8 @@
 # GatherBuy
 
-API для совместных закупок: HTTP → Go Gateway → gRPC → Java Backend → PostgreSQL.
+Приложение для совместных закупок: React → Connect-Web → Go Gateway → gRPC → Java Backend → PostgreSQL.
 Gateway принимает REST/JSON и Connect-запросы. Бизнес-правила, проверку JWT и прав
-выполняет Java backend. Приложение frontend разрабатывается и разворачивается отдельно.
+выполняет Java backend. Браузерное приложение находится в `frontend/` и разворачивается отдельно.
 
 ## Быстрый запуск
 
@@ -31,6 +31,8 @@ Dev-порты: PostgreSQL `127.0.0.1:5432`, gRPC `127.0.0.1:9090`,
 Actuator `127.0.0.1:8081`. `docker compose down` сохраняет данные в volume.
 
 ## Подключение frontend
+
+Запуск, сборка, Docker и браузерные тесты описаны в [документации frontend](frontend/README.md).
 
 Для обычного HTTP-клиента доступны REST-маршруты из `gateway/api/gateway.yaml`.
 Пример: `POST /gatherbuy/api/v1/auth/login`, затем
@@ -75,7 +77,7 @@ REST-вход и защищённое чтение закупок. Исполь�
 
 GitHub Actions проверяет структуру, Buf build/lint/breaking, актуальность генерации,
 Go race/vet/build, Java unit/integration-тесты, Docker-сборки и smoke со всем API-стеком.
-Проверки приложения frontend выполняются в его собственном проекте.
+Сборка и компонентные тесты frontend выполняются отдельной задачей CI.
 Production deployment автоматически не выполняется.
 
 ## Документация

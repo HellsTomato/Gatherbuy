@@ -2,16 +2,14 @@
 
 ## Для frontend
 
-Используйте `@connectrpc/connect`, `@connectrpc/connect-web`, `@bufbuild/protobuf`
-и общие дескрипторы из `gen/ts`. Подключите их к frontend-проекту через workspace
-или скопируйте результаты генерации в его каталог исходников. Приложение frontend
-в этот репозиторий не включено.
+Приложение в `frontend/` использует `@connectrpc/connect`, `@connectrpc/connect-web`,
+`@bufbuild/protobuf` и общие дескрипторы из `gen/ts` через алиас Vite `@proto`.
+См. [запуск frontend](../frontend/README.md).
 
-```ts
+```js
 import { createClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
-// Путь в frontend после подключения содержимого gen/ts:
-import { AuthService } from "./gen/auth/v1/auth_pb";
+import { AuthService } from "@proto/auth/v1/auth_pb";
 
 const transport = createConnectTransport({ baseUrl: "http://localhost:8080/gatherbuy/api" });
 const auth = createClient(AuthService, transport);
