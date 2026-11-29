@@ -1,0 +1,51 @@
+type: google.api.Service
+config_version: 3
+http:
+  rules:
+    - selector: gatherbuy.auth.v1.AuthService.Register
+      post: /v1/auth/register
+      body: '*'
+    - selector: gatherbuy.auth.v1.AuthService.Login
+      post: /v1/auth/login
+      body: '*'
+    - selector: gatherbuy.users.v1.UserService.GetCurrentUser
+      get: /v1/users/me
+    - selector: gatherbuy.users.v1.UserService.UpdateProfile
+      patch: /v1/users/me
+      body: '*'
+    - selector: gatherbuy.users.v1.UserService.GetCreatedPurchases
+      get: /v1/users/me/purchases/created
+    - selector: gatherbuy.users.v1.UserService.GetJoinedPurchases
+      get: /v1/users/me/purchases/joined
+    - selector: gatherbuy.purchases.v1.PurchaseService.CreatePurchase
+      post: /v1/purchases
+      body: '*'
+    - selector: gatherbuy.purchases.v1.PurchaseService.GetPurchase
+      get: /v1/purchases/{purchase_id}
+    - selector: gatherbuy.purchases.v1.PurchaseService.ListPurchases
+      get: /v1/purchases
+    - selector: gatherbuy.purchases.v1.PurchaseService.UpdatePurchase
+      put: /v1/purchases/{purchase_id}
+      body: '*'
+    - selector: gatherbuy.purchases.v1.PurchaseService.JoinPurchase
+      post: /v1/purchases/{purchase_id}/join
+      body: '*'
+    - selector: gatherbuy.purchases.v1.PurchaseService.LeavePurchase
+      post: /v1/purchases/{purchase_id}/leave
+      body: '*'
+    - selector: gatherbuy.purchases.v1.PurchaseService.CancelPurchase
+      post: /v1/purchases/{purchase_id}/cancel
+      body: '*'
+    - selector: gatherbuy.purchases.v1.PurchaseService.CompletePurchase
+      post: /v1/purchases/{purchase_id}/complete
+      body: '*'
+    - selector: gatherbuy.purchases.v1.PurchaseService.GetParticipants
+      get: /v1/purchases/{purchase_id}/participants
+    - selector: gatherbuy.notifications.v1.NotificationService.ListNotifications
+      get: /v1/notifications
+    - selector: gatherbuy.notifications.v1.NotificationService.MarkNotificationRead
+      post: /v1/notifications/{notification_id}/read
+      body: '*'
+    - selector: gatherbuy.notifications.v1.NotificationService.MarkAllNotificationsRead
+      post: /v1/notifications/read-all
+      body: '*'
