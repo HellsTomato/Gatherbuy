@@ -91,12 +91,11 @@ docker run -d \
 From project root:
 ```bash
 cd backend
+../scripts/generate-proto.sh
 mvn clean compile
 ```
 
-This will:
-- Generate Java classes from `.proto` files
-- Compile the application
+The shared Buf pipeline generates Java under `src/generated/java`; Maven adds this directory to its sources and compiles the application.
 
 ### 3. Run Application
 
@@ -224,6 +223,7 @@ netstat -ano | findstr :9090
 ### Protobuf Generation Failed
 ```bash
 # Clean and regenerate
+../scripts/generate-proto.sh
 mvn clean compile
 ```
 

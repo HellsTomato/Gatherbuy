@@ -1,0 +1,17 @@
+version: v2
+modules:
+  - path: proto
+lint:
+  use: [STANDARD]
+  # Existing contracts are shared with the team; do not rename packages/imports.
+  ignore_only:
+    PACKAGE_DIRECTORY_MATCH:
+      - proto/auth/v1/auth.proto
+      - proto/common/v1/common.proto
+      - proto/users/v1/users.proto
+      - proto/purchases/v1/purchases.proto
+      - proto/notifications/v1/notifications.proto
+    IMPORT_USED:
+      - proto/common/v1/common.proto
+breaking:
+  use: [FILE]
