@@ -31,7 +31,8 @@ BUF_BREAKING_AGAINST='.git#branch=main,subdir=proto' ./scripts/generate-proto.sh
 | TypeScript messages/service descriptors | protoc-gen-es | gen/ts |
 | Java messages | protocolbuffers/java v25.1 | backend/src/generated/java |
 | Java gRPC | grpc/java v1.60.0 | backend/src/generated/java |
-| REST compatibility and OpenAPI | grpc-gateway/openapiv2 | gateway/internal/gen |
+| REST compatibility | grpc-gateway | gateway/internal/gen/proto |
+| OpenAPI 2.0 JSON | openapiv2 | gateway/api/gateway.swagger.json |
 
 Buf managed mode меняет Go import paths только в результатах генерации.
 Java package options сохраняются. Java runtime protobuf 3.25.1 соответствует генератору v25.1.

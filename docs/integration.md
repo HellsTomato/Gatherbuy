@@ -81,4 +81,5 @@ Go получает SIGTERM/SIGINT, останавливает приём HTTP, 
 и использует Spring graceful shutdown. Compose предоставляет время для завершения.
 
 OpenAPI REST API: `/docs` и `/docs/openapi.json`; включается `GATEWAY_EXPOSE_DOCS=true`.
+Сгенерированный файл: `gateway/api/gateway.swagger.json`. Обновление — `./scripts/generate-proto.sh` из корня.
 Документация относится к REST-адаптеру. Connect-клиенты генерируются из protobuf.

@@ -11,6 +11,7 @@ Frontend использует официальный Connect-Web и общие p
 Для совместимости сохранён REST API `/gatherbuy/api/v1/...` и OpenAPI 2.0:
 `/docs/openapi.json`, `/docs` (JSON). В prod документация выключена;
 включение — `GATEWAY_EXPOSE_DOCS=true`.
+Файл спецификации генерируется в `api/gateway.swagger.json`.
 
 ```sh
 # Из корня репозитория: весь стек

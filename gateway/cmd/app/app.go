@@ -14,9 +14,9 @@ import (
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 
+	"github.com/HellsTomato/Gatherbuy/gateway/api"
 	gatewayHandler "github.com/HellsTomato/Gatherbuy/gateway/internal/adapter/gateway"
 	"github.com/HellsTomato/Gatherbuy/gateway/internal/config"
-	"github.com/HellsTomato/Gatherbuy/gateway/internal/gen/openapi"
 	grpcclient "github.com/HellsTomato/Gatherbuy/gateway/internal/infra/client/grpc"
 	"github.com/HellsTomato/Gatherbuy/gateway/internal/infra/grpcgw"
 	"github.com/HellsTomato/Gatherbuy/gateway/internal/infra/lifecycle"
@@ -117,7 +117,7 @@ func buildHandler(cfg *config.Config, lc lifecycle.Lifecycle, log *zap.Logger, d
 		_ = response.JSON(w, code, result)
 	})
 	if cfg.Gateway.ExposeDocs {
-		docs, e := openapi.Handler(cfg.Application.APIPrefix)
+		docs, e := api.Handler(cfg.Application.APIPrefix)
 		if e != nil {
 			_ = client.Close(context.Background())
 			return nil, e

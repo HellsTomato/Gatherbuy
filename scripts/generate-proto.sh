@@ -12,9 +12,9 @@ if [[ -n "${BUF_BREAKING_AGAINST:-}" ]]; then
   buf breaking --against "$BUF_BREAKING_AGAINST"
 fi
 # Clear only generator-owned files so removed contracts cannot leave stale code.
-mkdir -p gateway/internal/gen/proto gateway/internal/gen/openapi backend/src/generated/java gen/ts
+mkdir -p gateway/internal/gen/proto gateway/api backend/src/generated/java gen/ts
 find gateway/internal/gen/proto -type f \( -name '*.pb.go' -o -name '*.pb.gw.go' -o -name '*.connect.go' \) -delete
 find backend/src/generated/java -type f -name '*.java' -delete
 find gen/ts -type f -name '*.ts' -delete
-rm -f gateway/internal/gen/openapi/gateway.swagger.json
+rm -f gateway/api/gateway.swagger.json
 buf generate
