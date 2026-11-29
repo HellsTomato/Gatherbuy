@@ -1,6 +1,9 @@
 package com.gatherbuy.integration;
 
 import com.gatherbuy.domain.GroupPurchase;
+import com.gatherbuy.domain.User;
+import com.gatherbuy.domain.UserRole;
+import com.gatherbuy.repository.UserRepository;
 import com.gatherbuy.domain.PurchaseStatus;
 import com.gatherbuy.repository.GroupPurchaseRepository;
 import org.junit.jupiter.api.Test;
@@ -44,6 +47,9 @@ class GroupPurchaseRepositoryIntegrationTest {
 
     @Autowired
     private GroupPurchaseRepository repository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @Test
     void findByIdForUpdate_LocksRow() {
@@ -94,8 +100,8 @@ class GroupPurchaseRepositoryIntegrationTest {
     @Test
     void findByCreatorIdOrderByCreatedAtDesc_ReturnsUserPurchases() {
         // Given
-        UUID creatorId = UUID.randomUUID();
-        UUID otherCreatorId = UUID.randomUUID();
+        UUID creatorId = createTestUserId();
+        UUID otherCreatorId = createTestUserId();
 
         GroupPurchase purchase1 = createTestPurchase();
         purchase1.setCreatorId(creatorId);
@@ -154,6 +160,13 @@ class GroupPurchaseRepositoryIntegrationTest {
         assertThat(updated.getTitle()).isEqualTo("Updated Title");
     }
 
+    private UUID createTestUserId() {
+        String unique = UUID.randomUUID().toString();
+        return userRepository.saveAndFlush(User.builder()
+                .username(unique).email(unique + "@example.com")
+                .passwordHash("test-hash").role(UserRole.USER).enabled(true).build()).getId();
+    }
+
     private GroupPurchase createTestPurchase() {
         return GroupPurchase.builder()
                 .title("Test Purchase")
@@ -164,7 +177,7 @@ class GroupPurchaseRepositoryIntegrationTest {
                 .minParticipants(2)
                 .maxParticipants(5)
                 .status(PurchaseStatus.OPEN)
-                .creatorId(UUID.randomUUID())
+                .creatorId(createTestUserId())
                 .deadline(Instant.now().plus(7, ChronoUnit.DAYS))
                 .build();
     }

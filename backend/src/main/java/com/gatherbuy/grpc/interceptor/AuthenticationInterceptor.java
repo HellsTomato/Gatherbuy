@@ -7,11 +7,9 @@ import io.grpc.*;
 import io.jsonwebtoken.Claims;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
-@Component
 @RequiredArgsConstructor
 @Slf4j
 public class AuthenticationInterceptor implements ServerInterceptor {
@@ -77,8 +75,9 @@ public class AuthenticationInterceptor implements ServerInterceptor {
     }
 
     private boolean isPublicMethod(String methodName) {
-        return methodName.contains("AuthService/Register") ||
-               methodName.contains("AuthService/Login");
+        return methodName.equals("gatherbuy.auth.v1.AuthService/Register") ||
+               methodName.equals("gatherbuy.auth.v1.AuthService/Login") ||
+               methodName.equals("grpc.health.v1.Health/Check");
     }
 
     public static AuthenticatedUser getAuthenticatedUser() {

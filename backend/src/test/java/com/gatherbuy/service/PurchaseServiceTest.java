@@ -457,7 +457,10 @@ class PurchaseServiceTest {
 
         // Then
         assertThat(result).isNotNull();
-        verify(purchaseRepository).save(any(GroupPurchase.class));
+        verify(purchaseRepository, atLeastOnce()).save(testPurchase);
+        assertThat(result.getStatus()).isEqualTo(PurchaseStatus.READY);
+        assertThat(result.getTitle()).isEqualTo("Updated Title");
+        assertThat(result.getPricePerParticipant()).isEqualByComparingTo("75.00");
     }
 
     @Test

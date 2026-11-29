@@ -46,6 +46,7 @@ class PurchaseConcurrencyIntegrationTest {
 
     @DynamicPropertySource
     static void configureProperties(DynamicPropertyRegistry registry) {
+        registry.add("grpc.server.port", () -> 0);
         registry.add("spring.datasource.url", postgres::getJdbcUrl);
         registry.add("spring.datasource.username", postgres::getUsername);
         registry.add("spring.datasource.password", postgres::getPassword);
@@ -279,8 +280,9 @@ class PurchaseConcurrencyIntegrationTest {
         UUID nonExistentPurchaseId = UUID.randomUUID();
 
         // Then: Should throw exception
+        UUID joiningUserId = user.getId();
         assertThatThrownBy(() ->
-                purchaseService.joinPurchase(nonExistentPurchaseId, user.getId())
+                purchaseService.joinPurchase(nonExistentPurchaseId, joiningUserId)
         ).isInstanceOf(Exception.class);
 
         // Verify: No participant was added (transaction rolled back)

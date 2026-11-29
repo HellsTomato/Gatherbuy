@@ -10,7 +10,6 @@ import com.gatherbuy.proto.common.v1.UserRole;
 import com.gatherbuy.proto.notifications.v1.Notification;
 import com.gatherbuy.proto.purchases.v1.GroupPurchase;
 import com.gatherbuy.proto.purchases.v1.Participant;
-import com.gatherbuy.proto.users.v1.UserProfile;
 import com.google.protobuf.Timestamp;
 import org.springframework.stereotype.Component;
 
@@ -52,18 +51,6 @@ public class ProtoMapper {
                 .setEnabled(user.getEnabled())
                 .setCreatedAt(toTimestamp(user.getCreatedAt()))
                 .build();
-    }
-
-    public UserProfile toUserProfile(User user) {
-        UserProfile.Builder builder = UserProfile.newBuilder()
-                .setUserId(user.getId().toString())
-                .setUsername(user.getUsername())
-                .setEmail(user.getEmail())
-                .setRole(toProtoUserRole(user.getRole()))
-                .setEnabled(user.getEnabled())
-                .setCreatedAt(toTimestamp(user.getCreatedAt()));
-
-        return builder.build();
     }
 
     public com.gatherbuy.proto.users.v1.PurchaseSummary toPurchaseSummary(
@@ -115,7 +102,6 @@ public class ProtoMapper {
     public Notification toProtoNotification(com.gatherbuy.domain.Notification domain) {
         Notification.Builder builder = Notification.newBuilder()
                 .setId(domain.getId().toString())
-                .setUserId(domain.getUserId().toString())
                 .setType(toProtoNotificationType(domain.getType()))
                 .setTitle(domain.getTitle())
                 .setMessage(domain.getMessage())

@@ -13,6 +13,8 @@ import java.util.UUID;
 @Repository
 public interface PurchaseParticipantRepository extends JpaRepository<PurchaseParticipant, UUID> {
 
+    long countByPurchaseIdAndUserId(UUID purchaseId, UUID userId);
+
     @Query("SELECT COUNT(pp) FROM PurchaseParticipant pp WHERE pp.purchaseId = :purchaseId")
     long countByPurchaseId(@Param("purchaseId") UUID purchaseId);
 
