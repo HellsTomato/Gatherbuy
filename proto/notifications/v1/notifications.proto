@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package gatherbuy.notifications.v1;
+
+option go_package = "github.com/gatherbuy/proto/gen/go/notifications/v1;notificationsv1";
+option java_package = "com.gatherbuy.proto.notifications.v1";
+option java_multiple_files = true;
+
+import "common/v1/common.proto";
+import "google/protobuf/timestamp.proto";
+
+service NotificationService {
+  rpc ListNotifications(ListNotificationsRequest) returns (ListNotificationsResponse);
+  rpc MarkNotificationRead(MarkNotificationReadRequest) returns (MarkNotificationReadResponse);
+  rpc MarkAllNotificationsRead(MarkAllNotificationsReadRequest) returns (MarkAllNotificationsReadResponse);
+}
+
+message Notification {
+  string id = 1;
+  gatherbuy.common.v1.NotificationType type = 2;
+  string title = 3;
+  string message = 4;
+  string related_purchase_id = 5;
+  bool is_read = 6;
+  google.protobuf.Timestamp created_at = 7;
+}
+
+message ListNotificationsRequest {
+  // User is identified from JWT token in metadata
+  bool unread_only = 1;
+}
+
+message ListNotificationsResponse {
+  repeated Notification notifications = 1;
+  int32 total_count = 2;
+  int32 unread_count = 3;
+}
+
+message MarkNotificationReadRequest {
+  string notification_id = 1;
+}
+
+message MarkNotificationReadResponse {
+  bool success = 1;
+}
+
+message MarkAllNotificationsReadRequest {
+  // User is identified from JWT token in metadata
+}
+
+message MarkAllNotificationsReadResponse {
+  int32 marked_count = 1;
+}

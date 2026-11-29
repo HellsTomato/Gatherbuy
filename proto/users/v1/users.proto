@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package gatherbuy.users.v1;
+
+option go_package = "github.com/gatherbuy/proto/gen/go/users/v1;usersv1";
+option java_package = "com.gatherbuy.proto.users.v1";
+option java_multiple_files = true;
+
+import "common/v1/common.proto";
+import "google/protobuf/timestamp.proto";
+
+service UserService {
+  rpc GetCurrentUser(GetCurrentUserRequest) returns (GetCurrentUserResponse);
+  rpc UpdateProfile(UpdateProfileRequest) returns (UpdateProfileResponse);
+  rpc GetCreatedPurchases(GetCreatedPurchasesRequest) returns (GetCreatedPurchasesResponse);
+  rpc GetJoinedPurchases(GetJoinedPurchasesRequest) returns (GetJoinedPurchasesResponse);
+}
+
+message User {
+  string id = 1;
+  string username = 2;
+  string email = 3;
+  gatherbuy.common.v1.UserRole role = 4;
+  bool enabled = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message GetCurrentUserRequest {
+  // User is identified from JWT token in metadata
+}
+
+message GetCurrentUserResponse {
+  User user = 1;
+}
+
+message UpdateProfileRequest {
+  string username = 1;
+}
+
+message UpdateProfileResponse {
+  User user = 1;
+}
+
+message PurchaseSummary {
+  string id = 1;
+  string title = 2;
+  string product_name = 3;
+  gatherbuy.common.v1.Money price_per_participant = 4;
+  int32 min_participants = 5;
+  int32 max_participants = 6;
+  int32 current_participants = 7;
+  gatherbuy.common.v1.PurchaseStatus status = 8;
+  google.protobuf.Timestamp deadline = 9;
+  google.protobuf.Timestamp created_at = 10;
+}
+
+message GetCreatedPurchasesRequest {
+  // User is identified from JWT token in metadata
+}
+
+message GetCreatedPurchasesResponse {
+  repeated PurchaseSummary purchases = 1;
+}
+
+message GetJoinedPurchasesRequest {
+  // User is identified from JWT token in metadata
+}
+
+message GetJoinedPurchasesResponse {
+  repeated PurchaseSummary purchases = 1;
+}

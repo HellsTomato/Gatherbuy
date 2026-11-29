@@ -1,0 +1,10 @@
+package com.gatherbuy.domain;
+
+public enum NotificationType {
+    PARTICIPANT_JOINED,
+    MIN_PARTICIPANTS_REACHED,
+    MAX_PARTICIPANTS_REACHED,
+    PURCHASE_CANCELLED,
+    PURCHASE_COMPLETED,
+    PURCHASE_EXPIRED
+}

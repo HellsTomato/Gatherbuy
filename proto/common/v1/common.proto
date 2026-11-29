@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package gatherbuy.common.v1;
+
+option go_package = "github.com/gatherbuy/proto/gen/go/common/v1;commonv1";
+option java_package = "com.gatherbuy.proto.common.v1";
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+
+// Money represents a monetary amount with currency
+message Money {
+  string currency_code = 1; // ISO 4217 currency code (e.g., "USD")
+  string amount = 2; // Decimal string representation (e.g., "19.99")
+}
+
+// PurchaseStatus represents the current state of a group purchase
+enum PurchaseStatus {
+  PURCHASE_STATUS_UNSPECIFIED = 0;
+  PURCHASE_STATUS_OPEN = 1;
+  PURCHASE_STATUS_READY = 2;
+  PURCHASE_STATUS_FULL = 3;
+  PURCHASE_STATUS_COMPLETED = 4;
+  PURCHASE_STATUS_CANCELLED = 5;
+  PURCHASE_STATUS_EXPIRED = 6;
+}
+
+// UserRole represents user permission level
+enum UserRole {
+  USER_ROLE_UNSPECIFIED = 0;
+  USER_ROLE_USER = 1;
+  USER_ROLE_ADMIN = 2;
+}
+
+// NotificationType represents the type of notification
+enum NotificationType {
+  NOTIFICATION_TYPE_UNSPECIFIED = 0;
+  NOTIFICATION_TYPE_PARTICIPANT_JOINED = 1;
+  NOTIFICATION_TYPE_MIN_PARTICIPANTS_REACHED = 2;
+  NOTIFICATION_TYPE_MAX_PARTICIPANTS_REACHED = 3;
+  NOTIFICATION_TYPE_PURCHASE_CANCELLED = 4;
+  NOTIFICATION_TYPE_PURCHASE_COMPLETED = 5;
+  NOTIFICATION_TYPE_PURCHASE_EXPIRED = 6;
+}

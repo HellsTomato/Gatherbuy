@@ -1,0 +1,118 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: gatherbuy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-gatherbuy}
+      POSTGRES_USER: ${DB_USERNAME:-gatherbuy}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+      POSTGRES_INITDB_ARGS: "-E UTF8 --locale=en_US.UTF-8"
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - gatherbuy-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-gatherbuy} -d ${DB_NAME:-gatherbuy}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend (Java + gRPC)
+  backend:
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    container_name: gatherbuy-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Database
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-gatherbuy}
+      DB_USERNAME: ${DB_USERNAME:-gatherbuy}
+      DB_PASSWORD: ${DB_PASSWORD:-changeme}
+
+      # gRPC
+      GRPC_PORT: ${GRPC_PORT:-9090}
+
+      # JWT
+      JWT_SECRET: ${JWT_SECRET:-your-256-bit-secret-key-change-this-in-production}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-86400000}
+      JWT_ISSUER: ${JWT_ISSUER:-gatherbuy-backend}
+
+      # Spring
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+
+      # JVM
+      JAVA_OPTS: "-Xms256m -Xmx512m"
+    ports:
+      - "${BACKEND_PORT:-9090}:9090"
+      - "${BACKEND_MANAGEMENT_PORT:-8080}:8080"
+    networks:
+      - gatherbuy-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Gateway (Go + ConnectRPC)
+  # Uncomment when Gateway is implemented
+  # gateway:
+  #   build:
+  #     context: ./gateway
+  #     dockerfile: Dockerfile
+  #   container_name: gatherbuy-gateway
+  #   restart: unless-stopped
+  #   depends_on:
+  #     backend:
+  #       condition: service_healthy
+  #   environment:
+  #     BACKEND_GRPC_HOST: backend
+  #     BACKEND_GRPC_PORT: 9090
+  #     GATEWAY_PORT: ${GATEWAY_PORT:-8080}
+  #     CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+  #   ports:
+  #     - "${GATEWAY_PORT:-8080}:8080"
+  #   networks:
+  #     - gatherbuy-network
+  #   healthcheck:
+  #     test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+
+  # Frontend (React + Vite)
+  # Uncomment when Frontend is implemented
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   container_name: gatherbuy-frontend
+  #   restart: unless-stopped
+  #   depends_on:
+  #     - gateway
+  #   environment:
+  #     VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
+  #   ports:
+  #     - "${FRONTEND_PORT:-3000}:3000"
+  #   networks:
+  #     - gatherbuy-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  gatherbuy-network:
+    driver: bridge

@@ -1,0 +1,139 @@
+syntax = "proto3";
+
+package gatherbuy.purchases.v1;
+
+option go_package = "github.com/gatherbuy/proto/gen/go/purchases/v1;purchasesv1";
+option java_package = "com.gatherbuy.proto.purchases.v1";
+option java_multiple_files = true;
+
+import "common/v1/common.proto";
+import "google/protobuf/timestamp.proto";
+
+service PurchaseService {
+  rpc CreatePurchase(CreatePurchaseRequest) returns (CreatePurchaseResponse);
+  rpc GetPurchase(GetPurchaseRequest) returns (GetPurchaseResponse);
+  rpc ListPurchases(ListPurchasesRequest) returns (ListPurchasesResponse);
+  rpc UpdatePurchase(UpdatePurchaseRequest) returns (UpdatePurchaseResponse);
+  rpc JoinPurchase(JoinPurchaseRequest) returns (JoinPurchaseResponse);
+  rpc LeavePurchase(LeavePurchaseRequest) returns (LeavePurchaseResponse);
+  rpc CancelPurchase(CancelPurchaseRequest) returns (CancelPurchaseResponse);
+  rpc CompletePurchase(CompletePurchaseRequest) returns (CompletePurchaseResponse);
+  rpc GetParticipants(GetParticipantsRequest) returns (GetParticipantsResponse);
+}
+
+message GroupPurchase {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  string product_name = 4;
+  string product_image_url = 5;
+  string product_url = 6;
+  gatherbuy.common.v1.Money price_per_participant = 7;
+  int32 min_participants = 8;
+  int32 max_participants = 9;
+  int32 current_participants = 10;
+  gatherbuy.common.v1.PurchaseStatus status = 11;
+  string creator_id = 12;
+  google.protobuf.Timestamp deadline = 13;
+  google.protobuf.Timestamp created_at = 14;
+  google.protobuf.Timestamp updated_at = 15;
+}
+
+message CreatePurchaseRequest {
+  string title = 1;
+  string description = 2;
+  string product_name = 3;
+  string product_image_url = 4;
+  string product_url = 5;
+  gatherbuy.common.v1.Money price_per_participant = 6;
+  int32 min_participants = 7;
+  int32 max_participants = 8;
+  google.protobuf.Timestamp deadline = 9;
+}
+
+message CreatePurchaseResponse {
+  GroupPurchase purchase = 1;
+}
+
+message GetPurchaseRequest {
+  string purchase_id = 1;
+}
+
+message GetPurchaseResponse {
+  GroupPurchase purchase = 1;
+}
+
+message ListPurchasesRequest {
+  // Returns active purchases (OPEN, READY, FULL)
+}
+
+message ListPurchasesResponse {
+  repeated GroupPurchase purchases = 1;
+}
+
+message UpdatePurchaseRequest {
+  string purchase_id = 1;
+  string title = 2;
+  string description = 3;
+  string product_image_url = 4;
+  string product_url = 5;
+  gatherbuy.common.v1.Money price_per_participant = 6;
+  int32 min_participants = 7;
+  int32 max_participants = 8;
+  google.protobuf.Timestamp deadline = 9;
+}
+
+message UpdatePurchaseResponse {
+  GroupPurchase purchase = 1;
+}
+
+message JoinPurchaseRequest {
+  string purchase_id = 1;
+}
+
+message JoinPurchaseResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message LeavePurchaseRequest {
+  string purchase_id = 1;
+}
+
+message LeavePurchaseResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message CancelPurchaseRequest {
+  string purchase_id = 1;
+}
+
+message CancelPurchaseResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message CompletePurchaseRequest {
+  string purchase_id = 1;
+}
+
+message CompletePurchaseResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message Participant {
+  string user_id = 1;
+  string username = 2;
+  google.protobuf.Timestamp joined_at = 3;
+}
+
+message GetParticipantsRequest {
+  string purchase_id = 1;
+}
+
+message GetParticipantsResponse {
+  repeated Participant participants = 1;
+  int32 total_count = 2;
+}
